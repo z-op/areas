@@ -29,9 +29,6 @@ minetest.register_on_protection_violation(function(pos, name)
 		if player and player:is_player() then
 			-- hurt player if protection violated
 			if protector_hurt > 0 and player:get_hp() > 0 then
-				if player:get_hp() > 2 then
-					player:set_hp("2")
-				end
 				if areas.awards_available and (player:get_hp() - protector_hurt) <= 0 then
 					awards.unlock(name, "award_wall_by_head")
 				end
